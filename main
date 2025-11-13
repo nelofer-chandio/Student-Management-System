@@ -1,0 +1,73 @@
+#include <iostream>
+#include <fstream>
+#include <vector>
+#include <string>
+using namespace std;
+
+struct Student {
+    int rollNo;
+    string name;
+    string department;
+};
+
+void addStudent(vector<Student>& students) {
+    Student s;
+    cout << "Enter Roll No: "; cin >> s.rollNo;
+    cin.ignore();
+    cout << "Enter Name: "; getline(cin, s.name);
+    cout << "Enter Department: "; getline(cin, s.department);
+    students.push_back(s);
+    cout << "✅ Student added successfully!\n";
+}
+
+void displayStudents(const vector<Student>& students) {
+    cout << "\n--- Student Records ---\n";
+    for (const auto& s : students) {
+        cout << "Roll No: " << s.rollNo
+             << "\nName: " << s.name
+             << "\nDepartment: " << s.department << "\n\n";
+    }
+}
+
+void saveToFile(const vector<Student>& students, const string& filename) {
+    ofstream file(filename);
+    for (const auto& s : students)
+        file << s.rollNo << "," << s.name << "," << s.department << "\n";
+    file.close();
+    cout << "💾 Data saved to " << filename << endl;
+}
+
+void searchStudent(const vector<Student>& students) {
+    int roll;
+    cout << "Enter Roll No to search: ";
+    cin >> roll;
+    for (const auto& s : students) {
+        if (s.rollNo == roll) {
+            cout << "\nStudent Found:\n";
+            cout << "Name: " << s.name << "\nDepartment: " << s.department << endl;
+            return;
+        }
+    }
+    cout << "❌ Student not found!\n";
+}
+
+int main() {
+    vector<Student> students;
+    int choice;
+    do {
+        cout << "\n===== Student Management System =====\n";
+        cout << "1. Add Student\n2. Display Students\n3. Search Student\n4. Save & Exit\n";
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1: addStudent(students); break;
+            case 2: displayStudents(students); break;
+            case 3: searchStudent(students); break;
+            case 4: saveToFile(students, "students.txt"); break;
+            default: cout << "Invalid choice!\n";
+        }
+    } while (choice != 4);
+
+    return 0;
+}
